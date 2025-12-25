@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siya 😭 Mera ! Universe !</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: #050505;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            height: 100vh;
+        }
+
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1; /* Background layer */
+            pointer-events: none;
+        }
+
+        #ui-layer {
+            position: relative;
+            z-index: 10; /* Above 3D background */
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .glass-card {
+            background: rgba(10, 10, 10, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 40px;
+            padding: 2.5rem;
+            width: 90%;
+            max-width: 480px;
+            text-align: center;
+            display: none;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.8);
+        }
+
+        .active { display: block; }
+
+        .btn-action {
+            background: linear-gradient(135deg, #ff0080 0%, #7928ca 100%);
+            padding: 15px 40px;
+            border-radius: 100px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-top: 2rem;
+            cursor: pointer;
+            border: none;
+            color: white;
+            box-shadow: 0 10px 30px rgba(255, 0, 128, 0.3);
+            text-transform: uppercase;
+        }
+
+        .btn-action:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 20px 40px rgba(255, 0, 128, 0.5);
+        }
+
+        .romantic-title {
+            font-family: 'Dancing Script', cursive;
+            background: linear-gradient(to right, #ffafbd, #ffc3a0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2.8rem;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .bento-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .photo-frame {
+            background: white;
+            padding: 8px 8px 30px 8px;
+            transform: rotate(-3deg);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            margin: 15px auto;
+            width: 180px;
+        }
+
+        .photo-frame img { width: 100%; height: 160px; object-fit: cover; }
+    </style>
+</head>
+<body>
+
+    <div id="canvas-container"></div>
+
+    <div id="ui-layer">
+        <div id="s1" class="glass-card active">
+            <h1 class="text-3xl font-extrabold mb-4">Hey Maalkin bai 😈 Ab aata he 2nd Task </h1>
+            <p class="text-gray-400">wapis @rag4nu Ko Dm kariye !! 🌚</p>
+            <button onclick="navigate(2)" class="btn-action">Waha Jo kaha jaaye , woh kariye 😁!</button>
+        </div>
+
+        <div id="s2" class="glass-card">
+            <h1 class="romantic-title mb-4">Kardiya ??</h1>
+            <p class="text-gray-300">😈 Babe , Just ek Task nahi he ... Dhyan se puchiye @rag4nu ko !</p>
+            <button onclick="navigate(3)" class="btn-action">Puchliya ?</button>
+        </div>
+
+        <div id="s3" class="glass-card">
+            <h2 class="text-xl font-bold mb-2 text-pink-400 italic">"Toh ab 2nd task bhi karna Padega naa meri jaan !!!! 🤣"</h2>
+            <div class="bento-grid">
+                <div class="bento-item col-span-2 text-xs opacity-80">BTW AAJ HE 27th NOV</div>
+                <div class="bento-item">
+                    <b class="text-pink-300">✨</b><br><span class="text-[10px]">Ji yeh Lag asaan raha he , Par coding ko time hee boht jaata he !</span>
+                </div>
+                <div class="bento-item">
+                    <b class="text-blue-300">Perfect 😊</b><br><span class="text-[10px]">Usually esi ek web banane ko lokoko 1 month lagta he.</span>
+                </div>
+            </div>
+            <button onclick="navigate(4)" class="btn-action">HOGAYA 2ND TASK BHI COMPLETE 🥺?</button>
+        </div>
+
+        <div id="s4" class="glass-card">
+            <h2 class="text-xl font-bold">Yaar mere itne efforts itne jaldi mat khatam kariye 😩</h2>
+            <div class="photo-frame">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQGMuMJ7Ukc6eSCeSN7s0mmPwvqgNqHT0CUw&s" alt="Memory">
+                <p class="text-black font-bold mt-2 text-[10px]">😥😥😣</p>
+            </div>
+            <p class="text-gray-400 text-[11px] mt-2"></p>
+            <button onclick="navigate(5)" class="btn-action">Koi naa !! 😚 aage boht he !!!</button>
+        </div>
+
+        <div id="s5" class="glass-card">
+            <h1 class="text-3xl font-bold mb-4">So now !!! Lets move to Third One !! 😋</h1>
+            <p class="text-gray-300">Third One boht simple he dw dw !!</p>
+            <div id="final-wish" class="hidden text-xl font-bold text-pink-500 mt-6 animate-pulse">
+                Wapis Rag4nu ko Dm kriye bayko !!! 😭
+            </div>
+            <button id="celebrate-btn" onclick="fireworks()" class="btn-action">Yayyy 2nd bhi completed !!! 😈</button>
+        </div>
+    </div>
+
+    <script>
+        // --- THREE.JS 3D BACKGROUND ---
+        let scene, camera, renderer, hearts = [];
+
+        function init3D() {
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+            // Heart Shape for 3D
+            const x = 0, y = 0;
+            const heartShape = new THREE.Shape();
+            heartShape.moveTo( x + 5, y + 5 );
+            heartShape.bezierCurveTo( x + 5, y + 5, x + 4, y, x, y );
+            heartShape.bezierCurveTo( x - 6, y, x - 6, y + 7,x - 6, y + 7 );
+            heartShape.bezierCurveTo( x - 6, y + 11, x - 3, y + 15.4, x + 5, y + 19 );
+            heartShape.bezierCurveTo( x + 12, y + 15.4, x + 16, y + 11, x + 16, y + 7 );
+            heartShape.bezierCurveTo( x + 16, y + 7, x + 16, y, x + 10, y );
+            heartShape.bezierCurveTo( x + 7, y, x + 5, y + 5, x + 5, y + 5 );
+
+            const geometry = new THREE.ExtrudeGeometry(heartShape, { depth: 2, bevelEnabled: true, bevelThickness: 1, bevelSize: 1 });
+            geometry.center();
+            geometry.rotateX(Math.PI);
+
+            // Add floating hearts
+            for(let i=0; i<30; i++) {
+                const material = new THREE.MeshPhongMaterial({ color: 0xff0066, shininess: 100 });
+                const heart = new THREE.Mesh(geometry, material);
+                heart.position.set((Math.random()-0.5)*100, (Math.random()-0.5)*100, (Math.random()-0.5)*50);
+                heart.rotation.set(Math.random()*Math.PI, Math.random()*Math.PI, 0);
+                heart.scale.set(0.5, 0.5, 0.5);
+                scene.add(heart);
+                hearts.push(heart);
+            }
+
+            const light = new THREE.PointLight(0xffffff, 1, 500);
+            light.position.set(50, 50, 50);
+            scene.add(light);
+            scene.add(new THREE.AmbientLight(0x404040, 2));
+
+            camera.position.z = 60;
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            hearts.forEach(h => {
+                h.rotation.y += 0.01;
+                h.position.y += Math.sin(Date.now()*0.001)*0.05;
+            });
+            renderer.render(scene, camera);
+        }
+
+        // --- NAVIGATION & UI ---
+        function navigate(step) {
+            const current = document.querySelector('.glass-card.active');
+            const next = document.getElementById('s' + step);
+
+            gsap.to(current, { opacity: 0, y: -50, scale: 0.8, duration: 0.5, onComplete: () => {
+                current.classList.remove('active');
+                next.classList.add('active');
+                gsap.fromTo(next, { opacity: 0, y: 50, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "back.out(1.7)" });
+            }});
+        }
+
+        function fireworks() {
+            document.getElementById('celebrate-btn').style.display = 'none';
+            document.getElementById('final-wish').classList.remove('hidden');
+            
+            var end = Date.now() + (5 * 1000);
+            var colors = ['#ff0080', '#ffffff', '#7928ca'];
+
+            (function frame() {
+              confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 }, colors: colors });
+              confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 }, colors: colors });
+              if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+        }
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        init3D();
+        animate();
+    </script>
+</body>
+</html>
